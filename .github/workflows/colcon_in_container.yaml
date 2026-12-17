@@ -94,7 +94,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, [self-hosted, linux, X64, jammy, xlarge]]
-        ros_version: [foxy, kilted]
+        ros_version: [foxy]
         provider: [lxd, multipass]
         exclude:
           - os: ubuntu-24.04

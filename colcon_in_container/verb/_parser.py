@@ -19,7 +19,7 @@ from colcon_in_container.logging import logger
 
 
 _ros_distro_choices = ['rolling', 'humble', 'jazzy', 'lyrical']
-_eol_ros_distro_choices = ['foxy', 'kilted']
+_eol_ros_distro_choices = ['foxy']
 
 
 def add_ros_distro_argument(parser):

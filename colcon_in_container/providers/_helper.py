@@ -20,7 +20,6 @@ _ros2_ubuntu_distro = {'rolling': 'resolute',
                        'foxy': 'focal',
                        'humble': 'jammy',
                        'jazzy': 'noble',
-                       'kilted': 'noble',
                        'lyrical': 'resolute'}
 
 
