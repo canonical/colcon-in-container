@@ -18,8 +18,8 @@ from os import getenv
 from colcon_in_container.logging import logger
 
 
-_ros_distro_choices = ['rolling', 'humble', 'jazzy', 'kilted', 'lyrical']
-_eol_ros_distro_choices = ['foxy']
+_ros_distro_choices = ['rolling', 'humble', 'jazzy', 'lyrical']
+_eol_ros_distro_choices = ['foxy', 'kilted']
 
 
 def add_ros_distro_argument(parser):
