@@ -65,12 +65,18 @@ class Provider(ABC):
 
         return template.render(configuration)
 
+    def _dump_cloud_init_logs(self):
+        """Log the cloud-init status and output from the instance."""
+        self.execute_command(['cloud-init', 'status', '--long'])
+        self.execute_command(['cat', '/var/log/cloud-init-output.log'])
+
     def wait_for_install(self):
         """Wait for installation to be done."""
         logger.info('Waiting for ROS 2 to be installed')
         cloud_init_exit_code = \
             self.execute_command(['cloud-init', 'status', '--wait'])
         if cloud_init_exit_code:
+            self._dump_cloud_init_logs()
             raise exceptions.CloudInitError(
                 'Failed to run cloud-init with error: '
                 f'{cloud_init_exit_code}.'
