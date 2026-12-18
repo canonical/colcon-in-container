@@ -16,9 +16,6 @@ apt:
 ubuntu_pro:
   enable: [esm-apps, esm-infra, ros]
   token: "{{ pro_token }}"
-snap:
-  commands:
-  - snap install ros-esm-dependencies-diff-generator --beta
 {% endif %}
 package_update: true
 package_upgrade: true
@@ -57,5 +54,7 @@ runcmd:
  - [pip3, install, rosdep]
 {% if pro_token %}
  - [pip3, install , vcstool]
+ - [sh, -c, "systemctl start snapd.service snapd.socket && snap wait system seed.loaded"]
+ - [snap, install, ros-esm-dependencies-diff-generator, --beta]
  - [mkdir, -p, /root/ws_underlay/src]
  {% endif %}
